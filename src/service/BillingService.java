@@ -16,8 +16,8 @@ public class BillingService {
         System.out.println("Invoice Generated Successfully");
     }
 
-    public void showAllInvoices() throws SQLException{
-        List<Invoice> invoices = invoiceService.getAllInvoices();
+    public void showAllInvoices(int id) throws SQLException{
+        List<Invoice> invoices = invoiceService.getAllInvoices(id);
         for(Invoice invoice:invoices){
             System.out.println(invoice);
         }

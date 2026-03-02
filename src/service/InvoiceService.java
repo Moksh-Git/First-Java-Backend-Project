@@ -20,11 +20,13 @@ public class InvoiceService {
         conn.close();
     }
 
-    public List<Invoice> getAllInvoices() throws SQLException{
+    public List<Invoice> getAllInvoices(int custid) throws SQLException{
         List<Invoice> list = new ArrayList<>();
         Connection conn = DbConfig.getConnection();
-        Statement st = conn.createStatement();
-        ResultSet rs = st.executeQuery("SELECT * from invoices");
+        PreparedStatement st = conn.prepareStatement("SELECT * from invoices where customer_id=?");
+        st.setInt(1,custid);
+        ResultSet rs = st.executeQuery();
+
         while(rs.next()){
             list.add(new Invoice(rs.getInt("id"),rs.getInt("customer_id"),rs.getInt("vehicle_id"),rs.getInt("service_id")));
         }
