@@ -45,6 +45,7 @@ public class App {
                     break;
                 default:
                     System.out.print("Not a Valid choice");
+                    break;
             }
         }
     }
